@@ -74,6 +74,11 @@ m = Marnet(backend="igraph")          # igraph (if installed)
 ```
 
 ### Bring your network :
+
+Before providing your network, an example of the maritime and port network can be used (see Credit and License section below for more info regarding the datasets usage)
+
+To build your network :
+
 ```py
 # using version >= 1.2.0
 
@@ -275,7 +280,7 @@ sr.searoute(..., include_ports = True, port_params = {'ports_in_areas': areas})
   ["northwest"]
   ```
 
-  Supported values:  `babalmandab`, `bosporus`, `gibraltar`, `suez`, `panama`, `ormuz`, `northwest`, `malacca`, `sunda`, `chili`, `south_africa`
+  Supported values:  `babalmandab`, `bosporus`, `gibraltar`, `suez`, `panama`, `ormuz`, `northwest`, `malacca`, `sunda`, `chili`, `south_africa`, `don-volga`
 
 * **`include_ports`** *(optional)*
   If `True`, the algorithm includes the **port of loading (POL)** and **port of discharge (POD)** in the result.
@@ -409,6 +414,14 @@ List[GeoJSON Feature]
 ## Credits
 
 - [NetworkX](https://networkx.org/), a Python package for the creation, manipulation, and study of the structure, dynamics, and functions of complex networks.
-- [igraph](https://python.igraph.org/en/stable), a Python interface of igraph, a fast and open source C library to manipulate and analyze graphs.
-- [GeoJson](https://github.com/jazzband/geojson), a python package for GeoJSON
-- Eurostat's [Searoute Java library](https://github.com/eurostat/searoute)
+- [igraph](https://python.igraph.org/en/stable), a Python interface to igraph, a fast and open-source C library for graph manipulation and analysis. (optional dependency)
+- [GeoJSON](https://github.com/jazzband/geojson), a Python package for working with GeoJSON.
+- Eurostat's [SeaRoute Java library](https://github.com/eurostat/searoute), which inspired this project and provided the starting point for the maritime network data.
+- **Marnet data:** Originally based on [Oak Ridge National Labs CTA Transportation Network Group, Global Shipping Lane Network, World, 2000](http://geocommons.com/datasets?id=25), enriched and simplified by Eurostat with additional AIS-based maritime connections ([more information](https://github.com/eurostat/searoute#some-additional-information)). Further processed, simplified, and extended with manually researched and adjusted maritime connections in this project.
+- **Port data:** Based on [UN/LOCODE](https://unece.org/trade/cefact/unlocode-code-list-country-and-territory), published by UNECE, providing maritime port and transport location information. Further processed and supplemented with manually researched and adjusted port information for this project.
+
+## License
+
+The `searoute-py` source code is released under the Apache License 2.0.
+
+Third-party libraries and datasets remain subject to their respective licenses.

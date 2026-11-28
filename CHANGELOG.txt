@@ -112,7 +112,7 @@ Change Log
 - Updated README
 
 
-1.6.0 (15/03/2026)
+1.6.0 (17/05/2026)
 ------------------
 - Improvements in marnet geojson (PR #56)
 - Minor fix undetached graph in marnet geojson 
@@ -120,4 +120,14 @@ Change Log
 - Added `algorithm` option for performing shortest distance calculation
 - Updated CITATION
 - Updated README
+
+1.6.0 (29/11/2026)
+------------------
+- Added the Volga–Don canal as passage #58
+- Improvements in marnet geojson #51 and #57 (PR)
+- Fixed #55 
+- Updated README
+
+
+
 

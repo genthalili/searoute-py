@@ -206,6 +206,57 @@ class GraphIG(IGraph):
             #self.es[key] = [attr.get(key, None) for attr in attrs_list]
 
 
+    def __contains__(self, node):
+        return node in self.name_to_idx
+    
+    def add_node(self, node_name, **attrs):
+        """
+        Add a single node, mimicking NetworkX's G.add_node(name, **attrs).
+        Updates name_to_idx and vertex attributes in place.
+        """
+        if node_name in self.name_to_idx:
+            # Node exists — just update attributes
+            idx = self.name_to_idx[node_name]
+            for key, val in attrs.items():
+                self.vs[idx][key] = val
+            return
+
+        # Add new vertex
+        self.add_vertex(name=node_name, **attrs)
+        self.name_to_idx[node_name] = self.vcount() - 1
+
+
+    def add_edge(self, u, v, **attrs):
+        """
+        Add a single edge, mimicking NetworkX's G.add_edge(u, v, **attrs).
+        Implicitly creates nodes if they don't exist.
+        """
+        # NetworkX silently creates missing nodes
+        if u not in self.name_to_idx:
+            self.add_node(u)
+        if v not in self.name_to_idx:
+            self.add_node(v)
+
+        u_idx = self.name_to_idx[u]
+        v_idx = self.name_to_idx[v]
+
+        # Check if edge already exists — update attrs if so
+        try:
+            eid = self.get_eid(u_idx, v_idx)
+            for key, val in attrs.items():
+                self.es[eid][key] = val
+            return
+        except Exception:
+            pass  # edge doesn't exist yet, proceed
+
+        # Add the edge
+        super().add_edge(u_idx, v_idx, **attrs)
+
+        # Keep passage_to_edges cache in sync
+        eid = self.ecount() - 1
+        if "passage" in attrs and attrs["passage"] is not None:
+            self.passage_to_edges[attrs["passage"]].append(eid)
+
     # ---------------------------
     # NODE ACCESS
     # ---------------------------

@@ -148,6 +148,9 @@ class Marnet(Graph):
         Note: length is in the unit when Marnet weight was registered (`km`)
         
         """
+        if origin == destination:
+            return 0.0, [origin]
+
         origin_node = self.kdtree.query(origin)
         destination_node = self.kdtree.query(destination)
         

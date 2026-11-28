@@ -103,4 +103,37 @@ def test_restricted_paths():
 
 
 
-    
+def test_zero_distances():
+
+    # Coordinates are [longitude, latitude].
+    origin = [-5.46, 36.13]
+
+    route = sr.searoute(origin, origin, include_ports=False, append_orig_dest=False)
+    actual_distance = route.properties["length"]
+    print('Actual distance:', route)
+
+    assert actual_distance == 0.0
+
+    route = sr.searoute(origin, origin, include_ports=False, append_orig_dest=True)
+    actual_distance = route.properties["length"]
+    print('Actual distance:', route)
+
+    assert actual_distance == 0.0
+
+def test_short_distances():
+
+    # Coordinates are [longitude, latitude].
+    algeciras = [-5.46, 36.13]
+    gibraltar = [-5.37, 36.15]
+
+    route = sr.searoute(algeciras, gibraltar, include_ports=False, append_orig_dest=True)
+    actual_distance = route.properties["length"]
+    print('Actual distance:', route)
+
+    assert actual_distance > 0.0
+
+    route = sr.searoute(algeciras, gibraltar, include_ports=False, append_orig_dest=False)
+    actual_distance = route.properties["length"]
+    print('Actual distance:', route)
+
+    assert actual_distance > 0.0
