@@ -18,6 +18,12 @@ def test_restriction_passage():
     assert sorted(result_expected)==sorted(true_result)
 
 
+def test_don_volga_passage():
+    # In the network, the Volga-Don canal is the only way out of the Caspian Sea.
+    traj = sr.searoute([49.87, 40.37], [4.1, 51.95], return_passages=True)
+    assert 'don-volga' in traj['properties']['traversed_passages']
+
+
 def test_rev_lat_lon_passages():
 
     traj = sr.searoute([140.02, 35.51], [-97.36, 27.81], append_orig_dest=True, return_passages=True)
