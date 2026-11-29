@@ -11,6 +11,8 @@ class Passage(str):
     chili = 'chili'
     south_africa = 'south_africa'
     bering = 'bering'
+    don_volga = 'don-volga'
+    dardanelles = 'dardanelles'
 
 
     @classmethod
