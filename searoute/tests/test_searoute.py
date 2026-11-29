@@ -149,3 +149,18 @@ def test_short_distances():
     print('Actual distance:', route)
 
     assert actual_distance > 0.0
+
+
+def test_no_route_catch_searoute():
+    import re
+
+    expected_warning = "No path found between [49.87, 40.37] and [4.1, 51.95]. The route may be blocked by passage restrictions: ['northwest', 'don-volga']"
+    with pytest.warns(UserWarning, match=r"No path found") as record:
+        result = sr.searoute(
+            [49.87, 40.37],
+            [4.1, 51.95],
+            restrictions=['northwest', 'don-volga']
+        )
+        assert result['geometry']['coordinates'] == []
+        assert len(result['geometry']['coordinates']) == 0
+
