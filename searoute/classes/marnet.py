@@ -1,5 +1,5 @@
 from .passages import Passage
-from ..utils import load_from_geojson, distance, haversine
+from ..utils import load_from_geojson, distance
 from .kdtree import KDTree
 from .core import Graph, bidirectional_dijkstra, astar_path
 

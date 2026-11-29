@@ -1,8 +1,37 @@
-from math import atan2, cos,  pow, radians, sin, sqrt, tan
+from math import atan2, cos,  pow, radians, sin, sqrt
 import geojson
 import inspect
 import warnings
 
+
+_SPEED_COEFFS = {
+    'km': 1.852,
+    'm': 1852.0,
+    'mi': 1.15078,
+    'ft': 6076.12,
+    'in': 72913.4,
+    'deg': 0.016655,     # 1852 / 111195.08
+    'cen': 185200.0,
+    'rad': 0.00029069,   # 1852 / 6371008.8
+    'naut': 1.0,
+    'nm': 1.0,
+    'yd': 2025.37,
+}
+
+_AVG_EARTH_RADIUS_M = 6371008.8
+_CONVERSION_UNITS = {
+    "km": 0.001,
+    "m": 1.0,
+    "mi": 0.000621371192,
+    "ft": 3.28084,
+    "in": 39.3701,
+    "deg": 1 / 111195.0802,
+    "cen": 100,
+    "rad": 1 / _AVG_EARTH_RADIUS_M  ,
+    "naut": 0.000539956803,
+    "yd": 0.914411119,
+    "nm": 0.00071506154
+}
 
 def get_unique_number(lon, lat):
     """Get a unique hash
@@ -41,42 +70,8 @@ def get_unique_number(lon, lat):
 
 
 def speed_coef(unit):
+    return _SPEED_COEFFS.get(unit, 1.0)
 
-    if unit == 'km':
-        return 1.852
-    elif unit == 'm':
-        return 1852
-    elif unit == 'mi':
-        return 1.15078
-    elif unit == 'ft':
-        return 6076.12
-    elif unit == 'in':
-        return 72913, 4
-    elif unit == 'deg':
-        return 1.852
-    elif unit == 'cen':
-        return 185200
-    elif unit == 'rad':
-        return 1.852
-    elif unit == 'yd':
-        return 2025.37
-    return 1
-
-
-avg_earth_radius_km = 6371008.8
-conversions = {
-    "km": 0.001,
-    "m": 1.0,
-    "mi": 0.000621371192,
-    "ft": 3.28084,
-    "in": 39.370,
-    "deg": 1 / 111325,
-    "cen": 100,
-    "rad": 1 / avg_earth_radius_km,
-    "naut": 0.000539956803,
-    "yd": 0.914411119,
-    "nm": 0.00071506154
-}
 
 
 def distance(coordinates1, coordinates2, units: str = "km"):
@@ -97,27 +92,17 @@ def distance(coordinates1, coordinates2, units: str = "km"):
 
     """
 
-    dlat = radians((coordinates2[1] - coordinates1[1]))
-    dlon = radians((coordinates2[0] - coordinates1[0]))
+    lon1, lat1 = coordinates1[0], coordinates1[1]
+    lon2, lat2 = coordinates2[0], coordinates2[1]
 
-    lat1 = radians(coordinates1[1])
-    lat2 = radians(coordinates2[1])
+    phi1, phi2 = radians(lat1), radians(lat2)
+    dphi = radians(lat2 - lat1)
+    dlambda = radians(lon2 - lon1)
 
-    a = pow(sin(dlat / 2), 2) + pow(sin(dlon / 2), 2) * cos(lat1) * cos(lat2)
-    b = 2 * atan2(sqrt(a), sqrt(1 - a))
-    return b * avg_earth_radius_km * conversions[units]
+    a = sin(dphi / 2) ** 2 + cos(phi1) * cos(phi2) * sin(dlambda / 2) ** 2
+    a = min(1.0, a)  # floating-point guard
+    return 2 * atan2(sqrt(a), sqrt(1 - a)) * _AVG_EARTH_RADIUS_M * _CONVERSION_UNITS[units]
 
-
-def haversine(u, v):
-    R = 6371  # Earth radius in km
-    lon1, lat1 = radians(u[0]), radians(u[1])
-    lon2, lat2 = radians(v[0]), radians(v[1])
-    
-    dlat = lat2 - lat1
-    dlon = lon2 - lon1
-    
-    a = sin(dlat/2)**2 + cos(lat1) * cos(lat2) * sin(dlon/2)**2
-    return R * 2 * atan2(sqrt(a), sqrt(1 - a))
 
 
 def distance_length(line: list, units: str = "km"):
@@ -164,8 +149,8 @@ def get_duration(speed_knot, length, units):
     duration = 0
 
     if (speed_knot > 0):
-        speed_knot = speed_knot*speed_coef(units)
-        duration = length/speed_knot
+        units_per_hour = speed_knot*speed_coef(units)
+        duration = length/units_per_hour
 
     return duration
 

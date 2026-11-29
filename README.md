@@ -280,7 +280,7 @@ sr.searoute(..., include_ports = True, port_params = {'ports_in_areas': areas})
   ["northwest"]
   ```
 
-  Supported values:  `babalmandab`, `bosporus`, `gibraltar`, `suez`, `panama`, `ormuz`, `northwest`, `malacca`, `sunda`, `chili`, `south_africa`, `dardanelles`, `don-volga`
+  Supported values:  `babalmandab`, `bosporus`, `gibraltar`, `suez`, `panama`, `ormuz`, `northwest`, `malacca`, `sunda`, `chili`, `south_africa`, `bering`, `dardanelles`, `don-volga`
 
 * **`include_ports`** *(optional)*
   If `True`, the algorithm includes the **port of loading (POL)** and **port of discharge (POD)** in the result.

@@ -121,13 +121,19 @@ Change Log
 - Updated CITATION
 - Updated README
 
-1.6.0 (29/11/2026)
+1.6.1 (29/11/2026)
 ------------------
 - Added the Volga–Don canal as passage #58
 - Improvements in marnet geojson #51 and #57 (PR)
 - Fixed #55 
 - Updated README
 
+1.6.2 (29/11/2026)
+------------------
+- Added missing passages (PR #60)
+- updated utils potential bug wih distance coefficients
+- Updated CHANGELOG
+- Updated README
 
 
 

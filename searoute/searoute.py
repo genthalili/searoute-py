@@ -1,7 +1,7 @@
 
 from .classes import ports, marnet, passages 
 
-from .utils import get_duration, distance_length, from_nodes_edges_set, process_route, validate_lon_lat, raise_warn_no_path, haversine
+from .utils import get_duration, distance_length, from_nodes_edges_set, process_route, validate_lon_lat, raise_warn_no_path, distance
 from geojson import Feature, LineString
 
 from functools import lru_cache
@@ -103,7 +103,7 @@ def searoute(origin, destination, units='km', speed_knot=24, append_orig_dest=Fa
         length_km, shortest_route_by_distance = M.shortest_path(origin, destination, algorithm)
 
         if length_km == 0.0 and origin != destination:
-            length_km, shortest_route_by_distance = haversine(origin, destination), [origin, destination]
+            length_km, shortest_route_by_distance = distance(origin, destination, units=units), [origin, destination]
 
         # route path will be set to empty if length is inf due to restrictive passages
         if shortest_route_by_distance is None or length_km == float('inf'):
