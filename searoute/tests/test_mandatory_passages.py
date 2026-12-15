@@ -42,7 +42,7 @@ def append_features(features):
     return feature_collection
 
 def get_features_with_stops( origin, dest, mandatory_passages):
-    M:sr.Marnet = copy(sr.setup_M())
+    M:sr.Marnet = copy(sr.setup_M(backend = "networkx"))
 
     passage_pts = find_edges_by_attribute(M, mandatory_passages)
     lst = []

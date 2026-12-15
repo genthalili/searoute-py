@@ -1,7 +1,7 @@
 from .passages import Passage
 from ..utils import load_from_geojson, distance
 from .kdtree import KDTree
-from .core import Graph, bidirectional_dijkstra, astar_path
+from .core import Graph
 
 class Marnet(Graph):
     """Base class for maritime network is an undirected graph. 
@@ -158,15 +158,15 @@ class Marnet(Graph):
     
         # dijkstra option 
         if algorithm == "dijkstra" or algorithm is None:
-            return bidirectional_dijkstra(
-                self, origin_node, destination_node, weight)
+            return self.bidirectional_dijkstra(
+                origin_node, destination_node, weight)
         elif algorithm == "astar":
             # a*
             
             #g_path = astar_path(self, origin_node, destination_node, heuristic=distance, weight=weight)
             #total_ln = sum(weight(u, v, self[u][v]) for u, v in zip(g_path[:-1], g_path[1:]))
             #return total_ln, g_path
-            return astar_path(self, origin_node, destination_node, heuristic=distance, weight=weight)
+            return self.astar_path(origin_node, destination_node, heuristic=distance, weight=weight)
         
         else:
             raise Exception("Algorithm not supported, please use dijkstra (default) or astar")

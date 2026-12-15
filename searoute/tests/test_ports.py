@@ -68,7 +68,7 @@ class TestPortProps(unittest.TestCase):
                               [first_port, second_port])
         
 
-        result = sr.setup_P().get_preferred_ports(*point, AreaFeature.create([eurArea]), top=None, include_area_name = True)
+        result = sr.setup_P(backend = "networkx").get_preferred_ports(*point, AreaFeature.create([eurArea]), top=None, include_area_name = True)
         
         self.assertEqual(2, len(result))
         # get_preferred_ports should return 1st the highest share of preferred ports, here is NEW_PRT_ID with share 7
@@ -82,32 +82,32 @@ class TestPortProps(unittest.TestCase):
                               preferred_ports=
                               [first_port])
 
-        result = sr.setup_P().get_preferred_ports(*point, AreaFeature.create([eurArea, chArea]), top=None, include_area_name = True)
+        result = sr.setup_P(backend = "networkx").get_preferred_ports(*point, AreaFeature.create([eurArea, chArea]), top=None, include_area_name = True)
         
         self.assertEqual(chArea.properties['name'], result[0][3])
 
         # if point elsewhere, like Paris
         point = (2.333333, 48.866667)
-        result = sr.setup_P().get_preferred_ports(*point, AreaFeature.create([eurArea, chArea]), top=None, include_area_name = True, strict_area = False)
+        result = sr.setup_P(backend = "networkx").get_preferred_ports(*point, AreaFeature.create([eurArea, chArea]), top=None, include_area_name = True, strict_area = False)
         
         self.assertNotEqual(chArea.properties['name'], result[0][3])
         self.assertEqual(eurArea.properties['name'], result[0][3])
 
 
         # get closest area even if not part of it
-        result = sr.setup_P().get_preferred_ports(*point, AreaFeature.create([ chArea]), top=None, include_area_name = True, strict_area = False)
+        result = sr.setup_P(backend = "networkx").get_preferred_ports(*point, AreaFeature.create([ chArea]), top=None, include_area_name = True, strict_area = False)
         self.assertEqual(chArea.properties['name'], result[0][3])
 
 
         # it should be lux area, as lux is closer then ch to paris
         areaLU = AreaFeature(coordinates=get_lux_poly(), name='LU_poly_area', preferred_ports=[first_port])
-        result = sr.setup_P().get_preferred_ports(*point, AreaFeature.create([ chArea, areaLU ]), top=None, include_area_name = True, strict_area = False)
+        result = sr.setup_P(backend = "networkx").get_preferred_ports(*point, AreaFeature.create([ chArea, areaLU ]), top=None, include_area_name = True, strict_area = False)
         self.assertEqual(areaLU.properties['name'], result[0][3])
         self.assertNotEqual(chArea.properties['name'], result[0][3])
 
 
     def test_get_selected_port_matrix(self):
-        p = sr.setup_P()
+        p = sr.setup_P(backend = "networkx")
 
         brusx_point = (4.352066635732303, 50.85097556499499) # Bruxelles 
         tokyo_point = (139.67917395748216, 35.77846652689662) # Tokyo

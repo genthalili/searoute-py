@@ -5,7 +5,6 @@ from .utils import get_duration, distance_length, from_nodes_edges_set, process_
 from geojson import Feature, LineString
 
 from functools import lru_cache
-#from copy import copy
 
 
 @lru_cache(maxsize=None)
@@ -22,10 +21,10 @@ def setup_M(backend = None):
 
 def get_graphs(M = None, P = None, backend = None):
     if M is None:
-        M = setup_M(backend)#copy(setup_M())
+        M = setup_M(backend)
 
     if P is None:
-        P = setup_P(backend)#copy(setup_P())
+        P = setup_P(backend)
 
     return M, P
 

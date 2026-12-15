@@ -1,5 +1,6 @@
 from collections import defaultdict
 from igraph import Graph as IGraph
+from . import Graph
 
 
 def path_ix_to_name(g, path):
@@ -7,6 +8,22 @@ def path_ix_to_name(g, path):
     Convert vertex indices to vertex names
     """
     return [g.vs[ix]["name"] for ix in path]
+
+
+def avoid_passages(g, avoid=None):
+    base_wights = g.es["weight"]
+    if not avoid:
+        return base_wights  # no copy needed — read only
+
+    avoid_set = set(avoid)  # O(1) lookup, already a set but safety
+
+    weights = base_wights.copy()
+
+    for restricted_passage in avoid_set:
+        for eid in g.passage_to_edges.get(restricted_passage, []):
+            weights[eid] = float("inf")
+
+    return weights
 
 
 class NodeAccessor:
@@ -96,7 +113,7 @@ class EdgeAccessor:
 
 
 
-class GraphIG(IGraph):
+class GraphIG(Graph, IGraph, backend="igraph"):
     def __init__(self, *args, **kwargs):
         """
         Optimized igraph wrapper
@@ -301,103 +318,48 @@ class GraphIG(IGraph):
             return default
 
 
+    # -----------------------------------
+    # SHORTEST PATH
+    # -----------------------------------
+    def bidirectional_dijkstra(self, source, target, weight="weight"):
+        """
+        Optimized shortest path:
+        - only runs Dijkstra once
+        - uses cached weights
+        """
 
-def avoid_passages0(g, avoid=None):
-    if not avoid:
-        return g.es["weight"]  # no copy needed — read only
+        source_idx = self.name_to_idx[source]
+        target_idx = self.name_to_idx[target]
 
-    avoid_set = set(avoid)  # O(1) lookup, already a set but safety
-    return [
-        float("inf") if p in avoid_set else w
-        for p, w in zip(g.es["passage"], g.es["weight"])
-    ]
+        path_idx = self.get_shortest_paths(
+            source_idx,
+            target_idx,
+            algorithm="dijkstra", 
+            weights = avoid_passages(self, self.restrictions)
+        )[0]
 
-def avoid_passages(g, avoid=None):
-    base_wights = g.es["weight"]
-    if not avoid:
-        return base_wights  # no copy needed — read only
+        if not path_idx:
+            return float("inf"), []
 
-    avoid_set = set(avoid)  # O(1) lookup, already a set but safety
-
-    weights = base_wights.copy()
-
-    for restricted_passage in avoid_set:
-        for eid in g.passage_to_edges.get(restricted_passage, []):
-            weights[eid] = float("inf")
-
-    return weights
-
-# -----------------------------------
-# SHORTEST PATH
-# -----------------------------------
-def bidirectional_dijkstra(G:IGraph, source, target, weight="weight"):
-    """
-    Optimized shortest path:
-    - only runs Dijkstra once
-    - uses cached weights
-    """
-
-    source_idx = G.name_to_idx[source]
-    target_idx = G.name_to_idx[target]
-
-    path_idx = G.get_shortest_paths(
-        source_idx,
-        target_idx,
-        algorithm="dijkstra", 
-        weights = avoid_passages(G, G.restrictions)
-    )[0]
-
-    if not path_idx:
-        return float("inf"), []
-
-    # Compute total distance without running Dijkstra again
-    total_distance = sum(
-        float("inf") if edge["passage"] in G.restrictions else edge["weight"]
-        for u, v in zip(path_idx, path_idx[1:])
-        for edge in [G.es[G.get_eid(u, v)]]
-    )
-
-    return total_distance, path_ix_to_name(G, path_idx)
-
-# -----------------------------------
-# A*
-# -----------------------------------
-def astar_path(G:IGraph, source, target, heuristic=None, weight="weight"):
-    """
-    Optimized shortest path:
-    - only runs A* once
-    - uses cached weights
-    """
-
-    return bidirectional_dijkstra(G, source, target, weight)
-
-    source_idx = G.name_to_idx[source]
-    target_idx = G.name_to_idx[target]
-
-    def custom_heuristic(graph, u, v):
-        if heuristic is None:
-            return 1
-        return heuristic(
-            graph.vs[u]["name"],
-            graph.vs[v]["name"]
+        # Compute total distance without running Dijkstra again
+        total_distance = sum(
+            float("inf") if edge["passage"] in self.restrictions else edge["weight"]
+            for u, v in zip(path_idx, path_idx[1:])
+            for edge in [self.es[self.get_eid(u, v)]]
         )
 
-    path_idx = G.get_shortest_path_astar(
-        source_idx,
-        target_idx,
-        heuristics=custom_heuristic, 
-        weights = avoid_passages(G, G.restrictions),
-    )
+        return total_distance, path_ix_to_name(self, path_idx)
 
-    if not path_idx:
-        return float("inf"), []
-    
+    # -----------------------------------
+    # A*
+    # -----------------------------------
+    def astar_path(self, source, target, heuristic=None, weight="weight"):
+        """
+        Optimized shortest path:
+        - only runs A* once
+        - uses cached weights
+        """
 
-    # Compute total distance without running Dijkstra again
-    total_distance = sum(
-        float("inf") if edge["passage"] in G.restrictions else edge["weight"]
-        for u, v in zip(path_idx, path_idx[1:])
-        for edge in [G.es[G.get_eid(u, v)]]
-    )
+        return self.bidirectional_dijkstra( source, target, weight)
 
-    return total_distance, path_ix_to_name(G, path_idx)
+
