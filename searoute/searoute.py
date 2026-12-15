@@ -29,7 +29,21 @@ def get_graphs(M = None, P = None, backend = None):
     return M, P
 
 
-def searoute(origin, destination, units='km', speed_knot=24, append_orig_dest=False, restrictions=[passages.Passage.northwest], include_ports=False, port_params={}, M:marnet.Marnet=None, P:ports.Ports=None, return_passages:bool = False, algorithm = None, backend="networkx"):
+def searoute(
+        origin, 
+        destination, 
+        units='km', 
+        speed_knot=24, 
+        append_orig_dest=False, 
+        restrictions=[passages.Passage.northwest], 
+        include_ports=False, 
+        port_params={}, 
+        M:marnet.Marnet=None, 
+        P:ports.Ports=None, 
+        return_passages:bool = False, 
+        algorithm = None, 
+        backend="networkx"
+    ):
     """
     Calculates the shortest sea route between two points on Earth.
 

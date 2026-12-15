@@ -16,7 +16,7 @@ classifiers = [
 
 setup(
     name='searoute',
-    version='1.6.2',
+    version='1.7.0.dev1',
     description='A python package for generating the shortest sea route between two points on Earth.',
     long_description=open('README.md').read() + '\n\n' +
     open('CHANGELOG.txt').read(),
