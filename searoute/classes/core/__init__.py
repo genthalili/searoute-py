@@ -35,6 +35,21 @@ class Graph:
         super().__init__(*args, **kwargs)   # reaches IGraph.__init__ / nx.Graph.__init__
 
 
+    def apply_attribute_intersection(self, L, attribute, id):
+        """
+        Apply an attribute to graph edges intersecting LineString L.
+
+        Parameters
+        ----------
+        L : list[tuple[float, float]]
+            LineString coordinates (lon, lat).
+        attribute : str
+            Edge attribute to assign.
+        id : Any
+            Attribute value.
+        """
+        raise NotImplementedError
+
 from .graph_ig import GraphIG      # importing registers the backend
 from .graph_nx import GraphNx      # importing registers the backend
 
