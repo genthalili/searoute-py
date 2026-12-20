@@ -1,0 +1,64 @@
+
+[build-system]
+requires = ["setuptools>=75", "wheel"]
+build-backend = "setuptools.build_meta"
+
+
+[project]
+name = "searoute"
+version = "1.7.0"
+requires-python = ">=3.9"
+description = "A python package for generating the shortest sea route between two points on Earth."
+readme = { file = "README.md", content-type = "text/markdown" }
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+
+
+authors = [
+    { name = "Gent Halili", email = "genthalili@users.noreply.github.com" }
+]
+
+keywords = [
+    "searoute",
+    "map",
+    "sea route",
+    "ocean",
+    "ports"
+]
+
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Education",
+    "Intended Audience :: Customer Service",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Information Technology",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Telecommunications Industry",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3"
+]
+
+dependencies = [
+    "geojson",
+    "networkx"
+]
+
+[project.optional-dependencies]
+igraph = [
+    "igraph>=0.11.0"
+]
+all = [
+    "igraph>=0.11.0"
+]
+
+[project.urls]
+Documentation = "https://github.com/genthalili/searoute-py/blob/main/README.md"
+Source = "https://github.com/genthalili/searoute-py"
+
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["searoute*"]
+
+[tool.setuptools]
+include-package-data = true

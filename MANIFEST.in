@@ -1,4 +1,8 @@
-global-include *.txt *.py *pyx *.json data/* data/marnet_densified.json
+global-include *.txt
+global-include *.py
+global-include *.json
+recursive-include data *
+
 prune .tox
 prune .venv
 prune docs

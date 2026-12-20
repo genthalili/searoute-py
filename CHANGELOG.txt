@@ -135,5 +135,10 @@ Change Log
 - Updated CHANGELOG
 - Updated README
 
-
-
+1.7.0 (20/12/2026)
+------------------
+- Improved backend graph engine
+- added intersection feature and add passage
+- replace setup.py with pyproject.toml
+- drop support for py37, py38
+- Updated CHANGELOG
