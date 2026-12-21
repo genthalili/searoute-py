@@ -8,7 +8,7 @@ class Graph:
         if backend:
             Graph._backends[backend] = cls
 
-    def __new__(cls, *args, backend="igraph", **kwargs):
+    def __new__(cls, *args, backend="networkx", **kwargs):
         try:
             backend_cls = Graph._backends[backend]
         except KeyError:

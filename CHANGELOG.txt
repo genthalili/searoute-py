@@ -142,3 +142,10 @@ Change Log
 - replace setup.py with pyproject.toml
 - drop support for py37, py38
 - Updated CHANGELOG
+
+1.7.1 (21/12/2026)
+------------------
+- Fixed issue when not all dependencies installed
+- Made `backend="networkx"` as default when initiating `Matrnet()`
+- added `pytest` strategy for dependency mode installation
+- Updated CHANGELOG

@@ -1,5 +1,14 @@
 from collections import defaultdict
-from igraph import Graph as IGraph
+
+try:
+    from igraph import Graph as IGraph
+except ImportError:
+    class IGraph:
+        def __init__(self, *args, **kwargs):
+            raise ImportError(
+                "igraph is not installed. Please install it to use with backend='igraph'."
+            )
+
 from . import Graph
 from .utils import intersects_linestring
 

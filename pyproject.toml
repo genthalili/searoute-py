@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "searoute"
-version = "1.7.0"
+version = "1.7.1"
 requires-python = ">=3.9"
 description = "A python package for generating the shortest sea route between two points on Earth."
 readme = { file = "README.md", content-type = "text/markdown" }
